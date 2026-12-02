@@ -151,3 +151,12 @@ func MustAtoi(s string) int {
 	}
 	return n
 }
+
+// Map helper function
+func Map[T, U any](xs []T, f func(T) U) []U {
+	out := make([]U, len(xs))
+	for i, v := range xs {
+		out[i] = f(v)
+	}
+	return out
+}
