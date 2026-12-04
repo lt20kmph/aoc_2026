@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"iter"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -159,4 +160,13 @@ func Map[T, U any](xs []T, f func(T) U) []U {
 		out[i] = f(v)
 	}
 	return out
+}
+
+// Sum helper function
+func Sum[T any](xs iter.Seq[T], zero T, add func(T, T) T) T {
+	total := zero
+	for x := range xs {
+		total = add(total, x)
+	}
+	return total
 }
