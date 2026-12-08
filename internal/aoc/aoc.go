@@ -170,3 +170,7 @@ func Sum[T any](xs iter.Seq[T], zero T, add func(T, T) T) T {
 	}
 	return total
 }
+
+type Pos struct {
+	X, Y int
+}

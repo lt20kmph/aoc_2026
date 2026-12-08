@@ -10,16 +10,12 @@ func init() {
 	Register(3, day03Part1, day03Part2)
 }
 
-type Pos struct {
-	x, y int
-}
-
-func makeTreePos(lines []string) map[Pos]bool {
-	treePos := make(map[Pos]bool)
+func makeTreePos(lines []string) map[aoc.Pos]bool {
+	treePos := make(map[aoc.Pos]bool)
 	for i, row := range lines {
 		for j, tile := range []rune(row) {
 			if tile == '#' {
-				treePos[Pos{x: i, y: j}] = true
+				treePos[aoc.Pos{X: i, Y: j}] = true
 			}
 
 		}
@@ -40,13 +36,13 @@ func day03Part1(input string) any {
 		}
 
 		for tp := range treePos {
-			if !treePos[Pos{x: tp.x + sqSize, y: tp.y}] {
+			if !treePos[aoc.Pos{X: tp.X + sqSize, Y: tp.Y}] {
 				continue
 			}
-			if !treePos[Pos{x: tp.x, y: tp.y + sqSize}] {
+			if !treePos[aoc.Pos{X: tp.X, Y: tp.Y + sqSize}] {
 				continue
 			}
-			if !treePos[Pos{x: tp.x + sqSize, y: tp.y + sqSize}] {
+			if !treePos[aoc.Pos{X: tp.X + sqSize, Y: tp.Y + sqSize}] {
 				continue
 			}
 			count++
@@ -78,13 +74,13 @@ func day03Part2(input string) any {
 			}
 
 			for tp := range treePos {
-				if !treePos[Pos{x: tp.x + sqX, y: tp.y + sqY}] {
+				if !treePos[aoc.Pos{X: tp.X + sqX, Y: tp.Y + sqY}] {
 					continue
 				}
-				if !treePos[Pos{x: tp.x - sqY, y: tp.y + sqX}] {
+				if !treePos[aoc.Pos{X: tp.X - sqY, Y: tp.Y + sqX}] {
 					continue
 				}
-				if !treePos[Pos{x: tp.x - sqY + sqX, y: tp.y + sqY + sqX}] {
+				if !treePos[aoc.Pos{X: tp.X - sqY + sqX, Y: tp.Y + sqY + sqX}] {
 					continue
 				}
 				count++

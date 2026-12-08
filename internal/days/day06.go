@@ -22,7 +22,7 @@ func addToValue(m map[int][]int, k int, v []int) {
 
 }
 
-func parseInput(input string) map[int][]int {
+func parseInput6(input string) map[int][]int {
 	lines := aoc.Lines(input)
 	result := make(map[int][]int)
 	for _, line := range lines {
@@ -130,7 +130,7 @@ func getCoords(g map[int][]int, k int, t int) (int, int) {
 
 func day06Part1(input string) any {
 	// Parse the input (aoc.Lines, aoc.MustAtoi, ...) and return the answer.
-	g := parseInput(input)
+	g := parseInput6(input)
 
 	corners := make(map[int][]int)
 
@@ -158,7 +158,7 @@ func day06Part1(input string) any {
 }
 
 func day06Part2(input string) any {
-	g := parseInput(input)
+	g := parseInput6(input)
 
 	corners := make(map[int][]int)
 
