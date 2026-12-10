@@ -50,7 +50,7 @@ func day08Part1(input string) any {
 	return string(runes[input8.start-1 : input8.start+input8.length-1])
 }
 
-func L(input Input8, n int) int {
+func L8(input Input8, n int) int {
 	return len(input.seed) + n*(n+1)/2
 }
 
@@ -62,15 +62,15 @@ func findValueAt(input Input8, a int) string {
 
 	n := int(math.Sqrt(float64(a - len(input.seed))))
 
-	for a-L(input, n) > 0 {
+	for a-L8(input, n) > 0 {
 		n++
 	}
 
-	i := a - L(input, n)
+	i := a - L8(input, n)
 
 	if i < 0 {
 		n = n - 1
-		i = a - L(input, n)
+		i = a - L8(input, n)
 	}
 
 	return findValueAt(input, 2*n-i)
