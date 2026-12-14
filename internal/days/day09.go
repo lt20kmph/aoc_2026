@@ -421,14 +421,6 @@ func isComplete(grid [][]rune) bool {
 	return true
 }
 
-func copyGrid(grid [][]rune) [][]rune {
-	result := [][]rune{}
-	for _, row := range grid {
-		result = append(result, slices.Clone(row))
-	}
-	return result
-}
-
 func copyPossibilities(possibilities [][][]string) [][][]string {
 	result := [][][]string{}
 	for _, row := range possibilities {
@@ -466,7 +458,7 @@ func backtrack(grid [][]rune, possibilities [][][]string, i, j int) ([][]rune, b
 
 	for _, cand := range cs {
 
-		cgrid := copyGrid(grid)
+		cgrid := aoc.CopyGrid(grid)
 		cgrid[cand.x][cand.y] = cand.r
 
 		cpossibilities := copyPossibilities(possibilities)

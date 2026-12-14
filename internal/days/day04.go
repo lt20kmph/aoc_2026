@@ -50,7 +50,7 @@ func day04Part1(input string) any {
 	for _, line := range lines {
 		counts = append(counts, minPeriod(line))
 	}
-	return aoc.Sum(slices.Values(counts), 0, func(x, y int) int { return x + y })
+	return aoc.Fold(slices.Values(counts), 0, func(x, y int) int { return x + y })
 }
 
 func day04Part2(input string) any {

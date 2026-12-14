@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -162,8 +163,8 @@ func Map[T, U any](xs []T, f func(T) U) []U {
 	return out
 }
 
-// Sum helper function
-func Sum[T any](xs iter.Seq[T], zero T, add func(T, T) T) T {
+// Fold helper function
+func Fold[T any](xs iter.Seq[T], zero T, add func(T, T) T) T {
 	total := zero
 	for x := range xs {
 		total = add(total, x)
@@ -173,4 +174,12 @@ func Sum[T any](xs iter.Seq[T], zero T, add func(T, T) T) T {
 
 type Pos struct {
 	X, Y int
+}
+
+func CopyGrid(grid [][]rune) [][]rune {
+	result := [][]rune{}
+	for _, row := range grid {
+		result = append(result, slices.Clone(row))
+	}
+	return result
 }

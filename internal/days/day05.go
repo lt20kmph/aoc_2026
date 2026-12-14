@@ -117,7 +117,7 @@ func day05Part1(_ string) any {
 		}
 	}
 
-	return aoc.Sum(maps.Keys(visited), 0, func(a, b int) int { return a + b })
+	return aoc.Fold(maps.Keys(visited), 0, func(a, b int) int { return a + b })
 }
 
 func isMoreThan4Digits(v int) bool {
@@ -142,5 +142,5 @@ func day05Part2(_ string) any {
 		}
 	}
 
-	return aoc.Sum(maps.Keys(visited), 0, func(a, b int) int { return a + b })
+	return aoc.Fold(maps.Keys(visited), 0, func(a, b int) int { return a + b })
 }
